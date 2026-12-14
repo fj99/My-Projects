@@ -48,14 +48,35 @@ export default function InteractiveDepth() {
       });
     };
 
-    const scan = () => document.querySelectorAll(SELECTOR).forEach(connect);
+    const scan = () => {
+      cleanups.forEach((cleanup, element) => {
+        if (element.isConnected) return;
+        cleanup();
+        cleanups.delete(element);
+      });
+      document.querySelectorAll(SELECTOR).forEach(connect);
+    };
     scan();
 
-    const observer = new MutationObserver(scan);
+    // Typed.js rewrites the hero text every few dozen ms; only element changes can add or remove cards.
+    const hasElementChange = (records) => records.some((record) =>
+      [...record.addedNodes, ...record.removedNodes].some((node) => node.nodeType === Node.ELEMENT_NODE)
+    );
+    let frame = null;
+    const scheduleScan = (records) => {
+      if (frame === null && hasElementChange(records)) {
+        frame = window.requestAnimationFrame(() => {
+          frame = null;
+          scan();
+        });
+      }
+    };
+    const observer = new MutationObserver(scheduleScan);
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       observer.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
       cleanups.forEach((cleanup) => cleanup());
       cleanups.clear();
     };

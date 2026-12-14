@@ -17,7 +17,7 @@ class Education extends Component {
             <img
               className="edu-pic"
               src={education.image}
-              alt="education-logo"
+              alt={`${education.school} logo`}
             />
             <h2 className="white">{education.school}</h2>
             <h4 className="off-white">{education.degree}</h4>
@@ -41,6 +41,7 @@ class Education extends Component {
             <Swiper
               modules={[A11y, Autoplay, Navigation, Pagination]}
               slidesPerView={1}
+              spaceBetween={24}
               autoplay={{
                 delay: 3000,
                 disableOnInteraction: true,

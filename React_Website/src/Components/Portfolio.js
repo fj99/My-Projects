@@ -16,6 +16,16 @@ import {
 
 const theme = createTheme();
 
+const ExpandMore = styled((props) => {
+  const { expand, ...other } = props;
+  return <IconButton {...other} />;
+})(({ expand }) => ({
+  transform: !expand ? "rotate(0deg)" : "rotate(180deg)",
+  marginLeft: "auto !important", marginRight: "0 !important",
+  transition: theme.transitions.create("transform", {
+    duration: theme.transitions.duration.shortest,
+  }),
+}));
 
 class Portfolio extends Component {
   constructor(props) {
@@ -73,17 +83,6 @@ class Portfolio extends Component {
 
     const portfolio_title = this.props.data.portfolio_title;
 
-    const ExpandMore = styled((props) => {
-      const { expand, ...other } = props;
-      return <IconButton {...other} />;
-    })(({ expand }) => ({
-      transform: !expand ? "rotate(0deg)" : "rotate(180deg)",
-      marginLeft: "auto !important", marginRight: "0 !important",
-      transition: theme.transitions.create("transform", {
-        duration: theme.transitions.duration.shortest,
-      }),
-    }));
-
     const selectedProject = this.props.data.projects.find(
       (project) => getProjectReadmeKey(project) === this.state.selectedProjectKey
     );
@@ -109,6 +108,8 @@ class Portfolio extends Component {
                 height="140"
                 image={`${import.meta.env.BASE_URL}${project.image}`}
                 alt={project.title}
+                loading="lazy"
+                decoding="async"
               />
               <CardContent className="portfolio-card-title">
                 <Typography variant="h5" component="h2">

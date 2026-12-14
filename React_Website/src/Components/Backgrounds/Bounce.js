@@ -10,8 +10,12 @@ class Background extends Component {
       ? this.props.data.background_colors
       : ["#BD10E0", "#B8E986", "#50E3C2", "#FFD300", "#E86363"];
 
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (this.containerRef.current) {
       tsParticles.load("tsparticles", {
+        fpsLimit: 60,
         particles: {
           number: {
             value: 80,
@@ -35,7 +39,7 @@ class Background extends Component {
             value: 0.5211089197812949,
             random: false,
             animation: {
-              enable: true,
+              enable: !reducedMotion,
               speed: 1,
               minimumValue: 0.1,
               sync: false,
@@ -45,7 +49,7 @@ class Background extends Component {
             value: 10.017060304327615,
             random: true,
             animation: {
-              enable: true,
+              enable: !reducedMotion,
               speed: 12.181158184520175,
               minimumValue: 0.1,
               sync: false,
@@ -59,7 +63,7 @@ class Background extends Component {
             width: 1,
           },
           move: {
-            enable: true,
+            enable: !reducedMotion,
             speed: 1,
             direction: "none",
             random: false,
@@ -113,9 +117,18 @@ class Background extends Component {
             },
           },
         },
-        detectRetina: true,
+        // A full-screen canvas at 3x DPR is the costliest thing on phones; the soft dots don't need it.
+        detectRetina: finePointer,
+      }).then((container) => {
+        if (this.isUnmounted) container?.destroy();
+        else this.particles = container;
       });
     }
+  }
+
+  componentWillUnmount() {
+    this.isUnmounted = true;
+    this.particles?.destroy();
   }
 
 
