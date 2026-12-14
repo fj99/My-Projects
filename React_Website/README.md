@@ -8,7 +8,7 @@ Each portfolio project owns its content in a top-level repository directory:
 Example_Project/
   project.json
   README.md
-  portfolio-thumbnail.jpg
+  portfolio-thumbnail.webp
   Presentation/
     Home.png
 ```
@@ -21,7 +21,7 @@ Add a `project.json` to publish a project; no React changes or central project l
   "category": "Web Development",
   "date": "Oct. 2026",
   "description": "A short summary for the project card.",
-  "thumbnail": "portfolio-thumbnail.jpg",
+  "thumbnail": "portfolio-thumbnail.webp",
   "order": 17,
   "publicFiles": ["report.html"]
 }

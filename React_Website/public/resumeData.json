@@ -103,12 +103,12 @@
       },
       {
         "name": "ETL",
-        "link": "images/Skills/ETL.png",
+        "link": "images/Skills/ETL.webp",
         "description": "Extract, Transform, Load (ETL)"
       },
       {
         "name": "Data Science",
-        "link": "images/Skills/DataScience.jpg",
+        "link": "images/Skills/DataScience.webp",
         "description": "Data Science"
       },
       {
@@ -118,7 +118,7 @@
       },
       {
         "name": "Linux",
-        "link": "images/Skills/Linux.svg",
+        "link": "images/Skills/Linux.webp",
         "description": "Linux"
       },
       {
@@ -143,37 +143,37 @@
       },
       {
         "name": "AI",
-        "link": "images/Skills/AI.jpg",
+        "link": "images/Skills/AI.webp",
         "description": "AI"
       },
       {
         "name": "Machine Learning",
-        "link": "images/Skills/MachineLearning.jpg",
+        "link": "images/Skills/MachineLearning.webp",
         "description": "Machine Learning"
       },
       {
         "name": "Data Analysis",
-        "link": "images/Skills/DataAnalysis.jpg",
+        "link": "images/Skills/DataAnalysis.webp",
         "description": "Data Analysis"
       },
       {
         "name": "Data Modeling",
-        "link": "images/Skills/DataModeling.jpg",
+        "link": "images/Skills/DataModeling.webp",
         "description": "Data Modeling"
       },
       {
         "name": "Data Warehousing",
-        "link": "images/Skills/DataWarehousing.jpg",
+        "link": "images/Skills/DataWarehousing.webp",
         "description": "Data Warehousing"
       },
       {
         "name": "Statistical Data Analysis",
-        "link": "images/Skills/StatisticalDataAnalysis.jpg",
+        "link": "images/Skills/StatisticalDataAnalysis.webp",
         "description": "Statistical Data Analysis"
       },
       {
         "name": "Data Mining",
-        "link": "images/Skills/DataMining.jpg",
+        "link": "images/Skills/DataMining.webp",
         "description": "Data Mining"
       },
       {

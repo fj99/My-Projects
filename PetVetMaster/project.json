@@ -3,6 +3,6 @@
   "category": "Full Stack Development",
   "date": "Jan. 2024",
   "description": "Architected a centralized enterprise DLL that serves as the single source of truth for all corporate data models and core utilities, ensuring total data consistency across the company's entire application ecosystem.",
-  "thumbnail": "portfolio-thumbnail.jpg",
+  "thumbnail": "portfolio-thumbnail.webp",
   "order": 3
 }
