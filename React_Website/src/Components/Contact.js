@@ -138,7 +138,7 @@ class Contact extends Component {
                 <p className="address">
                   {name}
                   <br />
-                  <span>{phone}</span>
+                  <a href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a>
                   <br />
                   <span>
                     <a href={`mailto:${email}`}>{email}</a>

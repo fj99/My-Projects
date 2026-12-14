@@ -1,5 +1,4 @@
 import React, { Component } from "react";
-import ReactGA from "react-ga";
 import "./App.css";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
@@ -16,12 +15,14 @@ class App extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      resumeData: {}
+      resumeData: {},
+      loadError: false
     };
-
-    ReactGA.initialize("UA-110570651-1");
-    ReactGA.pageview(window.location.pathname);
   }
+
+  retryResumeData = () => {
+    this.setState({ loadError: false }, () => this.getResumeData());
+  };
 
   getResumeData() {
     fetch(`${import.meta.env.BASE_URL}resumeData.json`, { cache: "no-store" })
@@ -56,7 +57,7 @@ class App extends Component {
       })
       .catch((err) => {
         console.error(err);
-        alert(err.message);
+        this.setState({ loadError: true });
       });
   }
 
@@ -68,6 +69,12 @@ class App extends Component {
     return (
       <div className="App">
         <InteractiveDepth />
+        {this.state.loadError && (
+          <div className="app-load-error" role="alert">
+            <p>Some of this page couldn&apos;t load. Check your connection and try again.</p>
+            <button type="button" className="button" onClick={this.retryResumeData}>Retry</button>
+          </div>
+        )}
         <Background data={this.state.resumeData.main} />
         <Header data={this.state.resumeData.main} />
         <About data={this.state.resumeData.main} />

@@ -15,6 +15,7 @@ const navigation = [
 
 const Header = (props) => {
   const type = useRef(null);
+  const navRef = useRef(null);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -79,9 +80,16 @@ const Header = (props) => {
         setIsNavOpen(false);
       }
     };
+    const closeOnOutsidePointer = (event) => {
+      if (!navRef.current?.contains(event.target)) setIsNavOpen(false);
+    };
 
     window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => {
+      window.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+    };
   }, [isNavOpen]);
 
   const handleNavigationClick = (event) => {
@@ -102,7 +110,7 @@ const Header = (props) => {
   return (
     <>
       {/* Keep fixed navigation outside the hero's perspective container. */}
-      <nav id="nav-wrap" className={isNavOpen ? "is-open" : ""}>
+      <nav id="nav-wrap" ref={navRef} className={isNavOpen ? "is-open" : ""}>
         <button
           className="mobile-menu-toggle"
           type="button"

@@ -1043,7 +1043,20 @@ header .scrolldown a:hover {
   border-radius: 0;
 }
 
+.portfolio-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio-card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
 .portfolio-card .hover-zoom {
+  display: block;
+  width: 100%;
   height: auto;
   min-height: 190px;
   aspect-ratio: 16 / 9;
@@ -1061,6 +1074,9 @@ header .scrolldown a:hover {
 }
 
 .portfolio-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-height: 68px;
   padding: 0 16px 16px 24px !important;
 }
@@ -1082,13 +1098,64 @@ header .scrolldown a:hover {
   text-transform: uppercase;
 }
 
-.portfolio-card-footer .MuiIconButton-root {
+/* Scoped to beat the legacy and Tailwind global button styles, including their hover lift. */
+.portfolio-card-footer .portfolio-expand {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  margin: 0 0 0 auto;
+  padding: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   color: #94a3b8;
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 0;
+  transform: rotate(0deg);
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease, color 150ms ease;
 }
 
-.portfolio-card-footer .MuiIconButton-root:hover {
+.portfolio-card-footer .portfolio-expand.is-expanded,
+.portfolio-card-footer .portfolio-expand.is-expanded:hover {
+  transform: rotate(180deg);
+}
+
+.portfolio-card-footer .portfolio-expand:hover,
+.portfolio-card-footer .portfolio-expand:active {
   background: rgba(56, 189, 248, 0.1);
   color: var(--accent);
+  box-shadow: none;
+  transform: rotate(0deg);
+}
+
+.portfolio-card-footer .portfolio-expand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.portfolio-expand-icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.portfolio-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 250ms ease, visibility 0s linear 250ms;
+}
+
+.portfolio-collapse.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 250ms ease, visibility 0s;
+}
+
+.portfolio-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .portfolio-description {
@@ -1234,6 +1301,35 @@ header .scrolldown a:hover {
 
 .contact-status-error {
   color: #fda4af;
+}
+
+.app-load-error {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(560px, calc(100% - 28px));
+  padding: 14px 16px 14px 20px;
+  border: 1px solid rgba(253, 164, 175, 0.35);
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-soft);
+  color: #fecdd3;
+  transform: translateX(-50%);
+}
+
+.app-load-error p {
+  margin: 0;
+  font: 500 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.app-load-error .button {
+  flex: none;
+  margin: 0;
+  padding: 10px 18px;
 }
 
 #contact .contact-info-card .address {
@@ -1502,7 +1598,7 @@ footer .copyright a {
     transform: none;
   }
 
-  .portfolio-card-footer .MuiIconButton-root {
+  .portfolio-card-footer .portfolio-expand {
     width: 44px;
     height: 44px;
   }
@@ -1994,24 +2090,41 @@ header#home .hero-role h3 {
   box-shadow: 0 0 34px rgba(34, 211, 238, 0.16);
 }
 
+/* Mouse users get the grab cursor; touch devices need the words. */
 .scene-hint {
   position: absolute;
-  right: 6%;
-  bottom: 4%;
-  display: flex;
+  /* Clears the floor ring, which the 3D transform pushes below the scene box. */
+  top: calc(100% + 26px);
+  left: 50%;
+  z-index: 2;
+  display: none;
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: #64748b;
+  color: #94a3b8;
   font: 700 10px/1 Inter, ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0.13em;
+  white-space: nowrap;
   text-transform: uppercase;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 500ms ease;
 }
 
 .scene-hint span {
   width: 20px;
   height: 1px;
-  background: #475569;
+  background: #64748b;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .scene-hint {
+    display: flex;
+  }
+}
+
+.hero-scene.has-dragged .scene-hint {
+  opacity: 0;
 }
 
 header .scrolldown {
@@ -2205,10 +2318,6 @@ header .scrolldown a span {
   .hero-scene {
     width: min(92vw, 420px);
     margin-top: -12px;
-  }
-
-  .scene-hint {
-    display: none;
   }
 
   header#home {

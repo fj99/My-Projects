@@ -119,6 +119,7 @@ export default function HeroScene() {
         drag.time = event.timeStamp;
         rotate(degX, degY);
         render();
+        scene.classList.add("has-dragged");
       } else if (!drag && event.pointerType === "mouse") {
         tilt(event);
       }
@@ -208,7 +209,7 @@ export default function HeroScene() {
         </div>
       </div>
       <div className="cube-grab-zone" ref={grabRef} />
-      {/* <p className="scene-hint"><span /> Move to explore</p> */}
+      <p className="scene-hint"><span /> Drag the cube</p>
     </div>
   );
 }

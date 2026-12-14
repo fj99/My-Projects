@@ -1,31 +1,26 @@
-import React, { Component } from "react";
+import React, { Component, Suspense, lazy } from "react";
 import scrollToProjectContent from "../scrollToProjectContent";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import CardMedia from "@mui/material/CardMedia";
-import Typography from "@mui/material/Typography";
-import { CardActionArea, CardActions, IconButton } from "@mui/material";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import Collapse from "@mui/material/Collapse";
-import { createTheme, styled, ThemeProvider } from "@mui/material/styles";
-import ProjectReadme from "./ProjectReadme";
 import {
   getProjectReadmeKey,
   isExternalProjectUrl,
-} from "../projectContent";
+} from "../projectPaths";
 
-const theme = createTheme();
+// The Markdown pipeline is only needed once a README is opened.
+const ProjectReadme = lazy(() => import("./ProjectReadme"));
 
-const ExpandMore = styled((props) => {
-  const { expand, ...other } = props;
-  return <IconButton {...other} />;
-})(({ expand }) => ({
-  transform: !expand ? "rotate(0deg)" : "rotate(180deg)",
-  marginLeft: "auto !important", marginRight: "0 !important",
-  transition: theme.transitions.create("transform", {
-    duration: theme.transitions.duration.shortest,
-  }),
-}));
+const readmeFallback = (
+  <div className="project-readme-view">
+    <div className="project-readme-status" role="status">Loading README…</div>
+  </div>
+);
+
+function ExpandIcon() {
+  return (
+    <svg className="portfolio-expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z" />
+    </svg>
+  );
+}
 
 class Portfolio extends Component {
   constructor(props) {
@@ -93,77 +88,76 @@ class Portfolio extends Component {
         ? project.url
         : `#project/${encodeURIComponent(projectKey)}`;
       const isExpanded = this.state.expandedProjectKey === projectKey;
+      const detailsId = `project-details-${projectKey}`;
 
       return (
-        <Card key={project.id || project.title} className="portfolio-card">
+        <article key={project.id || project.title} className="portfolio-card">
           <a
-            className="Project_links"
+            className="Project_links img-wrapper portfolio-card-link"
             href={href}
             onClick={(event) => this.handleProjectClick(event, project)}
           >
-            <CardActionArea className="img-wrapper">
-              <CardMedia
-                className="hover-zoom"
-                component="img"
-                height="140"
-                image={`${import.meta.env.BASE_URL}${project.image}`}
-                alt={project.title}
-                loading="lazy"
-                decoding="async"
-              />
-              <CardContent className="portfolio-card-title">
-                <Typography variant="h5" component="h2">
-                  {project.title}
-                </Typography>
-              </CardContent>
-            </CardActionArea>
+            <img
+              className="hover-zoom"
+              src={`${import.meta.env.BASE_URL}${project.image}`}
+              alt={project.title}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="portfolio-card-title">
+              <h2>{project.title}</h2>
+            </div>
           </a>
-          <CardActions className="portfolio-card-footer">
+          <div className="portfolio-card-footer">
             <div className="project-meta">
               <span>{project.category}</span>
               <span>{project.date}</span>
             </div>
-            <ExpandMore
-              expand={isExpanded}
+            <button
+              type="button"
+              className={`portfolio-expand${isExpanded ? " is-expanded" : ""}`}
               onClick={() => this.handleExpandClick(projectKey)}
               aria-expanded={isExpanded}
+              aria-controls={detailsId}
               aria-label={`Show details for ${project.title}`}
             >
-              <ExpandMoreIcon className="custom-expand" />
-            </ExpandMore>
-          </CardActions>
-          <Collapse in={isExpanded} timeout="auto" unmountOnExit>
-            <CardContent className="portfolio-description">
-              <Typography paragraph>{project.description}</Typography>
-            </CardContent>
-          </Collapse>
-        </Card>
+              <ExpandIcon />
+            </button>
+          </div>
+          <div id={detailsId} className={`portfolio-collapse${isExpanded ? " is-open" : ""}`}>
+            <div className="portfolio-collapse-inner">
+              <div className="portfolio-description">
+                <p>{project.description}</p>
+              </div>
+            </div>
+          </div>
+        </article>
       );
     });
 
     return (
-      <ThemeProvider theme={theme}>
-        <section id="portfolio">
-            <div className="row">
-              <div className="twelve columns collapsed">
-                <div className="section-heading">
-                  <p className="section-eyebrow">Selected work</p>
-                  <h2>{portfolio_title}</h2>
-                  <p>Explore the systems, applications, and data projects I&apos;ve built.</p>
-                </div>
-                {selectedProject ? (
+      <section id="portfolio">
+          <div className="row">
+            <div className="twelve columns collapsed">
+              <div className="section-heading">
+                <p className="section-eyebrow">Selected work</p>
+                <h2>{portfolio_title}</h2>
+                <p>Explore the systems, applications, and data projects I&apos;ve built.</p>
+              </div>
+              {selectedProject ? (
+                <Suspense fallback={readmeFallback}>
                   <ProjectReadme
                     project={selectedProject}
                     repository={this.props.data.repository}
                     onBack={this.handleBackToProjects}
                   />
-                ) : (
-                  <div className="portfolio-grid">{projects}</div>
-                )}
-              </div>
+                </Suspense>
+              ) : (
+                <div className="portfolio-grid">{projects}</div>
+              )}
             </div>
-        </section>
-      </ThemeProvider>
+          </div>
+      </section>
     );
   }
 }
