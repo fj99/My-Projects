@@ -35,7 +35,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: React_Website
-        run: npm ci --legacy-peer-deps
+        run: npm ci
 
       - name: Test website
         working-directory: React_Website

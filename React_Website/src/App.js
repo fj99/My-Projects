@@ -5,10 +5,10 @@ import Footer from "./Components/Footer";
 import About from "./Components/About";
 import Education from "./Components/Education";
 import Resume from "./Components/Resume";
+import Skills from "./Components/Skills";
 import Contact from "./Components/Contact";
 import Portfolio from "./Components/Portfolio";
 import Background from "./Components/Backgrounds/Bounce";
-import InteractiveDepth from "./Components/InteractiveDepth";
 import scrollToProjectContent from "./scrollToProjectContent";
 
 class App extends Component {
@@ -68,11 +68,10 @@ class App extends Component {
   render() {
     return (
       <div className="App">
-        <InteractiveDepth />
         {this.state.loadError && (
           <div className="app-load-error" role="alert">
             <p>Some of this page couldn&apos;t load. Check your connection and try again.</p>
-            <button type="button" className="button" onClick={this.retryResumeData}>Retry</button>
+            <button type="button" className="button button-secondary" onClick={this.retryResumeData}>Retry</button>
           </div>
         )}
         <Background data={this.state.resumeData.main} />
@@ -80,6 +79,7 @@ class App extends Component {
         <About data={this.state.resumeData.main} />
         <Education data={this.state.resumeData.resume} />
         <Resume data={this.state.resumeData.resume} />
+        <Skills data={this.state.resumeData.resume} />
         <Portfolio data={this.state.resumeData.portfolio} />
         <Contact data={this.state.resumeData.main} />
         <Footer data={this.state.resumeData.main} />

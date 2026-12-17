@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 
-const DEFAULT_COLORS = ["#BD10E0", "#B8E986", "#50E3C2", "#FFD300", "#E86363"];
+const DEFAULT_COLORS = ["#74b9f0", "#a3a9b8"];
 
 const initEngine = (engine) => loadSlim(engine);
 
@@ -10,39 +10,38 @@ export default function ParticleField({ colors }) {
   const options = useMemo(() => ({
     fullScreen: { enable: false },
     fpsLimit: 60,
-    // Tablets keep particles, but a full-screen canvas at 2-3x DPR isn't worth it for soft dots.
+    // Tablets keep particles, but a full-screen canvas at 2-3x DPR isn't worth it for small dots.
     detectRetina: window.matchMedia("(hover: hover) and (pointer: fine)").matches,
     particles: {
       number: {
-        value: 80,
-        density: { enable: true, width: 800, height: 800 },
+        value: 46,
+        density: { enable: true, width: 1000, height: 1000 },
       },
       paint: {
         fill: { enable: true, color: { value: colors?.length ? colors : DEFAULT_COLORS } },
       },
       shape: { type: "circle" },
-      opacity: {
-        value: { min: 0.1, max: 0.52 },
-        animation: { enable: true, speed: 1, sync: false },
-      },
-      size: {
-        value: { min: 0.1, max: 10 },
-        animation: { enable: true, speed: 12, sync: false },
+      opacity: { value: { min: 0.18, max: 0.4 } },
+      size: { value: { min: 1, max: 2.5 } },
+      links: {
+        enable: true,
+        distance: 150,
+        color: "#a3a9b8",
+        opacity: 0.08,
+        width: 1,
       },
       move: {
         enable: true,
-        speed: 1,
+        speed: 0.25,
         direction: "none",
-        random: false,
-        straight: false,
-        outModes: { default: "bounce" },
+        outModes: { default: "out" },
       },
     },
   }), [colors]);
 
   return (
     <ParticlesProvider init={initEngine}>
-      <Particles id="tsparticles" className="custm-bg" options={options} />
+      <Particles id="tsparticles" className="particle-field" options={options} />
     </ParticlesProvider>
   );
 }

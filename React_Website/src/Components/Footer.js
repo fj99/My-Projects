@@ -1,50 +1,30 @@
-import React, { Component } from "react";
-import Fade from "react-reveal";
+import React from "react";
+import { LuArrowUp } from "react-icons/lu";
+import { socialIcons } from "./socialIcons";
 
-class Footer extends Component {
-  render() {
-    if (!this.props.data) return null;
+export default function Footer({ data }) {
+  if (!data) return null;
 
-    const name = this.props.data.name;
-    const company = this.props.data.company;
-    const networks = this.props.data.social.map(function (network) {
-      return (
-        <li key={network.name}>
-          <a href={network.url} target="_blank" rel="noreferrer" aria-label={network.name}>
-            <i className={network.className}></i>
-          </a>
-        </li>
-      );
-    });
-
-    return (
-      <footer>
-        <div className="row">
-          <Fade bottom>
-            <div className="twelve columns">
-              <ul className="social-links">{networks}</ul>
-
-              <ul className="copyright">
-                <li>&copy; {company} </li>
-                <li>
-                  Created by{" "}
-                  <a title="Back to top" href="#home">
-                    {name}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </Fade>
-
-          <div id="go-top">
-            <a className="smoothscroll" title="Back to Top" href="#home">
-              <i className="icon-up-open"></i>
-            </a>
-          </div>
-        </div>
-      </footer>
-    );
-  }
+  return (
+    <footer>
+      <div className="container footer-inner">
+        <p className="copyright">&copy; {new Date().getFullYear()} {data.name}</p>
+        <ul className="social-links">
+          {data.social.map((network) => {
+            const Icon = socialIcons[network.name];
+            return (
+              <li key={network.name}>
+                <a href={network.url} target="_blank" rel="noreferrer" aria-label={network.name === "github" ? "GitHub" : "LinkedIn"}>
+                  <Icon aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+          <li>
+            <a href="#home" aria-label="Back to top"><LuArrowUp aria-hidden="true" /></a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  );
 }
-
-export default Footer;

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 
-const cubeFaces = ["UI", "API", "DATA", "AI", "CLOUD", "DEV"];
+const cubeFaces = ["UI", "API", "Data", "AI", "Cloud", "Dev"];
 
 const INITIAL_ORIENTATION = "rotateX(-18deg) rotateY(35deg)";
 // Angular velocities are in degrees per second around the screen's X and Y axes.
@@ -79,21 +79,6 @@ export default function HeroScene() {
       lastTime = null;
     };
 
-    const tilt = (event) => {
-      const bounds = scene.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      scene.style.setProperty("--scene-x", `${x * 18}deg`);
-      scene.style.setProperty("--scene-y", `${y * -14}deg`);
-      scene.style.setProperty("--pointer-x", `${(x + 0.5) * 100}%`);
-      scene.style.setProperty("--pointer-y", `${(y + 0.5) * 100}%`);
-    };
-
-    const resetTilt = () => {
-      scene.style.setProperty("--scene-x", "0deg");
-      scene.style.setProperty("--scene-y", "0deg");
-    };
-
     const onPointerDown = (event) => {
       if (drag || !event.isPrimary || event.button !== 0) return;
       // Touch and pen only grab from the cube itself so the rest of the hero still scrolls.
@@ -107,22 +92,19 @@ export default function HeroScene() {
     };
 
     const onPointerMove = (event) => {
-      if (drag && event.pointerId === drag.id) {
-        const degX = -(event.clientY - drag.y) * DRAG_DEGREES_PER_PIXEL;
-        const degY = (event.clientX - drag.x) * DRAG_DEGREES_PER_PIXEL;
-        const dt = Math.max((event.timeStamp - drag.time) / 1000, 0.001);
-        const blend = 1 - Math.exp(-dt / 0.05);
-        drag.vx += (degX / dt - drag.vx) * blend;
-        drag.vy += (degY / dt - drag.vy) * blend;
-        drag.x = event.clientX;
-        drag.y = event.clientY;
-        drag.time = event.timeStamp;
-        rotate(degX, degY);
-        render();
-        scene.classList.add("has-dragged");
-      } else if (!drag && event.pointerType === "mouse") {
-        tilt(event);
-      }
+      if (!drag || event.pointerId !== drag.id) return;
+      const degX = -(event.clientY - drag.y) * DRAG_DEGREES_PER_PIXEL;
+      const degY = (event.clientX - drag.x) * DRAG_DEGREES_PER_PIXEL;
+      const dt = Math.max((event.timeStamp - drag.time) / 1000, 0.001);
+      const blend = 1 - Math.exp(-dt / 0.05);
+      drag.vx += (degX / dt - drag.vx) * blend;
+      drag.vy += (degY / dt - drag.vy) * blend;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      drag.time = event.timeStamp;
+      rotate(degX, degY);
+      render();
+      scene.classList.add("has-dragged");
     };
 
     const endDrag = (event) => {
@@ -137,10 +119,6 @@ export default function HeroScene() {
       const scale = speed > MAX_FLING_SPEED ? MAX_FLING_SPEED / speed : 1;
       velocity = isFling ? { x: released.vx * scale, y: released.vy * scale } : { ...STILL };
       start();
-    };
-
-    const onPointerLeave = (event) => {
-      if (!drag && event.pointerType === "mouse") resetTilt();
     };
 
     const visibilityObserver = new IntersectionObserver(([entry]) => {
@@ -158,7 +136,6 @@ export default function HeroScene() {
     scene.addEventListener("pointerup", endDrag);
     scene.addEventListener("pointercancel", endDrag);
     scene.addEventListener("lostpointercapture", endDrag);
-    scene.addEventListener("pointerleave", onPointerLeave);
     reducedMotion.addEventListener?.("change", start);
 
     return () => {
@@ -169,47 +146,22 @@ export default function HeroScene() {
       scene.removeEventListener("pointerup", endDrag);
       scene.removeEventListener("pointercancel", endDrag);
       scene.removeEventListener("lostpointercapture", endDrag);
-      scene.removeEventListener("pointerleave", onPointerLeave);
       reducedMotion.removeEventListener?.("change", start);
     };
   }, []);
 
   return (
     <div className="hero-scene" ref={sceneRef} aria-hidden="true">
-      <div className="scene-glow" />
-      <div className="scene-stage">
-        <div className="orbit orbit-one"><span /></div>
-        <div className="orbit orbit-two"><span /></div>
-        <div className="orbit orbit-three"><span /></div>
-
-        <div className="core-halo" />
-        <div className="tech-cube" ref={cubeRef}>
-          {cubeFaces.map((face, index) => (
-            <div key={face} className={`cube-face cube-face-${index + 1}`}>
-              <span>{face}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="scene-panel scene-panel-code">
-          <span className="panel-label">system.build()</span>
-          <i /><i /><i />
-        </div>
-        <div className="scene-panel scene-panel-status">
-          <span className="status-dot" />
-          <span>Systems online</span>
-        </div>
-        <div className="scene-panel scene-panel-code scene-panel-sync">
-          <span className="panel-label">data.sync()</span>
-          <i /><i /><i />
-        </div>
-
-        <div className="scene-floor">
-          <div className="floor-ring" />
-        </div>
+      <div className="cube-shadow" />
+      <div className="tech-cube" ref={cubeRef}>
+        {cubeFaces.map((face, index) => (
+          <div key={face} className={`cube-face cube-face-${index + 1}`}>
+            <span>{face}</span>
+          </div>
+        ))}
       </div>
       <div className="cube-grab-zone" ref={grabRef} />
-      <p className="scene-hint"><span /> Drag the cube</p>
+      <p className="scene-hint">Drag to spin</p>
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import React, { useRef, useEffect, useState } from "react";
-import Fade from "react-reveal";
-import Typed from 'typed.js';
+import Typed from "typed.js";
+import { LuArrowDown, LuGithub } from "react-icons/lu";
 import HeroScene from "./HeroScene";
+import Reveal from "./Reveal";
 import scrollToProjectContent from "../scrollToProjectContent";
 
 const navigation = [
@@ -9,6 +10,7 @@ const navigation = [
   { id: "about", label: "About" },
   { id: "edu", label: "Education" },
   { id: "resume", label: "Experience" },
+  { id: "skills", label: "Skills" },
   { id: "portfolio", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
@@ -111,6 +113,7 @@ const Header = (props) => {
     <>
       {/* Keep fixed navigation outside the hero's perspective container. */}
       <nav id="nav-wrap" ref={navRef} className={isNavOpen ? "is-open" : ""}>
+        <a className="nav-wordmark" href="#home" onClick={handleNavigationClick}>{name}</a>
         <button
           className="mobile-menu-toggle"
           type="button"
@@ -126,7 +129,6 @@ const Header = (props) => {
           {navigation.map(({ id, label }) => (
             <li key={id} className={activeSection === id ? "current" : undefined}>
               <a
-                className="smoothscroll"
                 href={`#${id}`}
                 aria-current={activeSection === id ? "location" : undefined}
                 onClick={handleNavigationClick}
@@ -139,48 +141,31 @@ const Header = (props) => {
       </nav>
 
     <header id="home">
-      <div className="row banner">
-        <div className="hero-shell">
-        <div className="banner-text hero-copy">
-          <Fade bottom duration={800}>
-            <p className="hero-kicker"><span className="hero-status-dot" /> Available for ambitious projects</p>
-          </Fade>
-          <Fade bottom>
-            <h1 className="responsive-headline">{name}</h1>
-          </Fade>
-          <Fade bottom duration={1200}>
-            <div className="hero-role">
-              <h3>
-                <span ref={type} />
-              </h3>
-            </div>
-          </Fade>
-          <p className="hero-summary">
-            {props.data.summary}
+      <div className="container hero-shell">
+        <Reveal className="hero-copy">
+          <p className="hero-kicker"><span className="hero-status-dot" aria-hidden="true" />Open to new projects</p>
+          <h1>{name}</h1>
+          <p className="hero-role" aria-label={props.data.description.join(", ")}>
+            <span ref={type} aria-hidden="true" />
           </p>
-          <Fade bottom duration={2000}>
-            <div className="hero-actions">
-              <a href={project} className="button btn project-btn" onClick={handleNavigationClick}>
-                <i className="fa fa-book"></i>Projects
-              </a>
-              <a href={github} target="_blank" rel="noreferrer" className="button btn github-btn">
-                <i className="fa fa-github"></i>Github
-              </a>
-            </div>
-          </Fade>
-        </div>
-        <Fade right duration={1200} distance="30px">
+          <p className="hero-summary">{props.data.summary}</p>
+          <div className="hero-actions">
+            <a href={project} className="button button-primary" onClick={handleNavigationClick}>
+              View projects
+            </a>
+            <a href={github} target="_blank" rel="noreferrer" className="button button-secondary">
+              <LuGithub aria-hidden="true" />GitHub
+            </a>
+          </div>
+        </Reveal>
+        <Reveal className="hero-visual" delay={120}>
           <HeroScene />
-        </Fade>
-        </div>
+        </Reveal>
       </div>
 
-      <p className="scrolldown">
-        <a className="smoothscroll" href="#about">
-          <span>Scroll to explore</span>
-          <i className="icon-down-circle"></i>
-        </a>
-      </p>
+      <a className="scrolldown" href="#about" aria-label="Scroll to About">
+        <LuArrowDown aria-hidden="true" />
+      </a>
     </header>
     </>
   );

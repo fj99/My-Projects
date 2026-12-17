@@ -40,7 +40,7 @@ Ordinary relative README links open the corresponding GitHub source. Links to fi
 ## Development and validation
 
 ```sh
-npm ci --legacy-peer-deps
+npm ci
 npm start
 npm run validate:readmes
 npm run test:projects

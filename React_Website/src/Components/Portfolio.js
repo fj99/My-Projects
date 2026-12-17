@@ -1,4 +1,5 @@
 import React, { Component, Suspense, lazy } from "react";
+import { LuChevronDown } from "react-icons/lu";
 import scrollToProjectContent from "../scrollToProjectContent";
 import {
   getProjectReadmeKey,
@@ -13,14 +14,6 @@ const readmeFallback = (
     <div className="project-readme-status" role="status">Loading README…</div>
   </div>
 );
-
-function ExpandIcon() {
-  return (
-    <svg className="portfolio-expand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z" />
-    </svg>
-  );
-}
 
 class Portfolio extends Component {
   constructor(props) {
@@ -93,26 +86,21 @@ class Portfolio extends Component {
       return (
         <article key={project.id || project.title} className="portfolio-card">
           <a
-            className="Project_links img-wrapper portfolio-card-link"
+            className="portfolio-card-link"
             href={href}
             onClick={(event) => this.handleProjectClick(event, project)}
           >
             <img
-              className="hover-zoom"
+              className="portfolio-thumb"
               src={`${import.meta.env.BASE_URL}${project.image}`}
-              alt={project.title}
+              alt=""
               loading="lazy"
               decoding="async"
             />
-            <div className="portfolio-card-title">
-              <h2>{project.title}</h2>
-            </div>
+            <h3 className="portfolio-card-title">{project.title}</h3>
           </a>
           <div className="portfolio-card-footer">
-            <div className="project-meta">
-              <span>{project.category}</span>
-              <span>{project.date}</span>
-            </div>
+            <p className="project-meta">{project.category} · {project.date}</p>
             <button
               type="button"
               className={`portfolio-expand${isExpanded ? " is-expanded" : ""}`}
@@ -121,7 +109,7 @@ class Portfolio extends Component {
               aria-controls={detailsId}
               aria-label={`Show details for ${project.title}`}
             >
-              <ExpandIcon />
+              <LuChevronDown aria-hidden="true" />
             </button>
           </div>
           <div id={detailsId} className={`portfolio-collapse${isExpanded ? " is-open" : ""}`}>
@@ -137,26 +125,21 @@ class Portfolio extends Component {
 
     return (
       <section id="portfolio">
-          <div className="row">
-            <div className="twelve columns collapsed">
-              <div className="section-heading">
-                <p className="section-eyebrow">Selected work</p>
-                <h2>{portfolio_title}</h2>
-                <p>Explore the systems, applications, and data projects I&apos;ve built.</p>
-              </div>
-              {selectedProject ? (
-                <Suspense fallback={readmeFallback}>
-                  <ProjectReadme
-                    project={selectedProject}
-                    repository={this.props.data.repository}
-                    onBack={this.handleBackToProjects}
-                  />
-                </Suspense>
-              ) : (
-                <div className="portfolio-grid">{projects}</div>
-              )}
-            </div>
-          </div>
+        <div className="container">
+          <h2 className="section-title">{portfolio_title}</h2>
+          <p className="section-intro">Systems, apps and data projects, each with its full README</p>
+          {selectedProject ? (
+            <Suspense fallback={readmeFallback}>
+              <ProjectReadme
+                project={selectedProject}
+                repository={this.props.data.repository}
+                onBack={this.handleBackToProjects}
+              />
+            </Suspense>
+          ) : (
+            <div className="portfolio-grid">{projects}</div>
+          )}
+        </div>
       </section>
     );
   }
