@@ -2,43 +2,53 @@ import React, { useMemo } from "react";
 import Particles, { ParticlesProvider } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 
-const DEFAULT_COLORS = ["#BD10E0", "#B8E986", "#50E3C2", "#FFD300", "#E86363"];
+const DEFAULT_COLORS = ["#38bdf8", "#67e8f9", "#818cf8", "#cbd5e1"];
 
 const initEngine = (engine) => loadSlim(engine);
 
-export default function ParticleField({ colors }) {
+export default function ParticleField({ colors, compact = false, still = false }) {
   const options = useMemo(() => ({
     fullScreen: { enable: false },
-    fpsLimit: 60,
-    // Tablets keep particles, but a full-screen canvas at 2-3x DPR isn't worth it for soft dots.
+    fpsLimit: compact ? 30 : 60,
+    // Only fine-pointer screens render at full DPR; small dots don't need 2-3x canvases on touch devices.
     detectRetina: window.matchMedia("(hover: hover) and (pointer: fine)").matches,
     particles: {
       number: {
-        value: 80,
-        density: { enable: true, width: 800, height: 800 },
+        value: compact ? 36 : 70,
+        density: { enable: true, width: 1000, height: 1000 },
       },
       paint: {
         fill: { enable: true, color: { value: colors?.length ? colors : DEFAULT_COLORS } },
       },
       shape: { type: "circle" },
       opacity: {
-        value: { min: 0.1, max: 0.52 },
-        animation: { enable: true, speed: 1, sync: false },
+        value: { min: 0.35, max: 0.8 },
+        animation: { enable: !still, speed: 0.6, sync: false },
       },
-      size: {
-        value: { min: 0.1, max: 10 },
-        animation: { enable: true, speed: 12, sync: false },
+      size: { value: { min: 1, max: 3 } },
+      links: {
+        enable: true,
+        distance: 150,
+        color: "#38bdf8",
+        opacity: 0.2,
+        width: 1,
       },
       move: {
-        enable: true,
-        speed: 1,
+        enable: !still,
+        speed: 0.6,
         direction: "none",
-        random: false,
-        straight: false,
-        outModes: { default: "bounce" },
+        outModes: { default: "out" },
       },
     },
-  }), [colors]);
+    interactivity: {
+      events: {
+        onHover: { enable: !compact, mode: "grab" },
+      },
+      modes: {
+        grab: { distance: 180, links: { opacity: 0.5 } },
+      },
+    },
+  }), [colors, compact, still]);
 
   return (
     <ParticlesProvider init={initEngine}>

@@ -2,12 +2,9 @@ import React, { Suspense, lazy, useEffect, useState } from "react";
 
 const ParticleField = lazy(() => import("./ParticleField"));
 
-// Phones (portrait or landscape) skip the animated canvas entirely, as does reduced motion.
-const PARTICLES_OFF_QUERY = [
-  "(prefers-reduced-motion: reduce)",
-  "(pointer: coarse) and (max-width: 767px)",
-  "(pointer: coarse) and (max-height: 500px)",
-].join(", ");
+// Phones get a lighter field instead of none; reduced motion gets a still one.
+const COMPACT_QUERY = "(pointer: coarse) and (max-width: 767px), (pointer: coarse) and (max-height: 500px)";
+const STILL_QUERY = "(prefers-reduced-motion: reduce)";
 
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
@@ -24,14 +21,15 @@ function useMediaQuery(query) {
 }
 
 export default function Background({ data }) {
-  const particlesOff = useMediaQuery(PARTICLES_OFF_QUERY);
+  const compact = useMediaQuery(COMPACT_QUERY);
+  const still = useMediaQuery(STILL_QUERY);
 
   // Wait for resumeData so its colors apply on the first load instead of forcing a reload.
-  if (particlesOff || !data) return null;
+  if (!data) return null;
 
   return (
     <Suspense fallback={null}>
-      <ParticleField colors={data.background_colors} />
+      <ParticleField colors={data.background_colors} compact={compact} still={still} />
     </Suspense>
   );
 }

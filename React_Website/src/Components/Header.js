@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from "react";
-import Fade from "react-reveal";
+import Fade from "./Reveal";
 import Typed from 'typed.js';
 import HeroScene from "./HeroScene";
 import scrollToProjectContent from "../scrollToProjectContent";
@@ -9,6 +9,7 @@ const navigation = [
   { id: "about", label: "About" },
   { id: "edu", label: "Education" },
   { id: "resume", label: "Experience" },
+  { id: "skills", label: "Skills" },
   { id: "portfolio", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];

@@ -63,10 +63,9 @@ export default function ProjectReadme({ project, repository, onBack }) {
             rehypePlugins={[...readmeRehypePlugins, [rehypeProjectUrls, {
               directory, repository, baseUrl: import.meta.env.BASE_URL, publicFiles: project.publicFiles,
             }]]}
-            linkTarget="_blank"
             components={{
               img: ReadmeImage,
-              a: ({ node, ...props }) => <a {...props} rel="noreferrer" />,
+              a: ({ node, ...props }) => <a {...props} target="_blank" rel="noreferrer" />,
             }}
           >
             {state.markdown}

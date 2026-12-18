@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import Fade from "react-reveal";
+import Fade from "./Reveal";
 import { FaPhone, FaEnvelope } from "react-icons/fa";
 
 class About extends Component {

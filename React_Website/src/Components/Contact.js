@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { Fade, Slide } from "react-reveal";
+import { Fade, Slide } from "./Reveal";
 import { CONTACT_ENDPOINT, submitContact } from "../contactSubmission";
 
 class Contact extends Component {

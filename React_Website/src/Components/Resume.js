@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import Slide from "react-reveal";
+import Slide from "./Reveal";
 import { Tooltip } from "react-tooltip";
 
 class Resume extends Component {
@@ -51,7 +51,7 @@ class Resume extends Component {
         </div>
 
         <Slide left duration={1300}>
-          <div className="row skill">
+          <div className="row skill" id="skills">
             <div className="section-heading section-heading-left">
               <p className="section-eyebrow">Toolbox</p>
               <h2>{skills_title}</h2>
